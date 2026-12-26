@@ -39,7 +39,7 @@ def seal(notice, surname):
 
 def draw(notices, out, labelled, seed, per_period=60):
     """Pick notices nobody has labelled yet, the same number from each period, with the answers left blank."""
-    used = {row["id"] for path in Path(labelled).glob("*.csv") for row in csv.DictReader(open(path, encoding="utf8", newline=""))}
+    used = {line.split(",")[0] for path in Path(labelled).glob("*.csv") for line in path.read_text(encoding="utf8").splitlines()}
     with open(notices, encoding="utf8") as f:
         fresh = {row["id"]: row for row in map(json.loads, f) if row["id"] not in used}
     rng, rows = random.Random(seed), []
