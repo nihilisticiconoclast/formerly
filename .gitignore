@@ -1,0 +1,6 @@
+# The Gazette text and everything with people's names in it stays off GitHub.
+work/
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
