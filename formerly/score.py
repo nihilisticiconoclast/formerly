@@ -9,11 +9,14 @@ To mark the reader you need the notices themselves, which `python -m formerly bu
 import csv
 import hashlib
 import json
+import random
 from collections import Counter
 from math import sqrt
+from pathlib import Path
 
 from .read import letters, read
 
+FIELDS = ("id", "period", "kind", "old", "new", "who", "naturalised")
 PERIODS = (("1910-20", 1910, 1920), ("1921-38", 1921, 1938), ("1939-45", 1939, 1945), ("1946-60", 1946, 1960))
 
 
@@ -34,11 +37,28 @@ def seal(notice, surname):
     return hashlib.sha256(f"{notice} {letters(surname)}".encode()).hexdigest()[:16]
 
 
+def draw(notices, out, labelled, seed, per_period=60):
+    """Pick notices nobody has labelled yet, the same number from each period, with the answers left blank."""
+    used = {row["id"] for path in Path(labelled).glob("*.csv") for row in csv.DictReader(open(path, encoding="utf8", newline=""))}
+    with open(notices, encoding="utf8") as f:
+        fresh = {row["id"]: row for row in map(json.loads, f) if row["id"] not in used}
+    rng, rows = random.Random(seed), []
+    for name, first, last in PERIODS:
+        rows += rng.sample([r for r in fresh.values() if first <= int(r["date"][:4]) <= last], per_period)
+    rng.shuffle(rows)
+    Path(out).parent.mkdir(parents=True, exist_ok=True)
+    with open(out, "x", encoding="utf8", newline="") as g:
+        sheet = csv.writer(g, lineterminator="\n")
+        sheet.writerow(FIELDS + ("text",))
+        sheet.writerows((r["id"], period(r["date"]), "", "", "", "", "", r["text"]) for r in rows)
+    return f"{len(rows)} notices to label in {out}. Read them before you run the reader on them."
+
+
 def seal_labels(plain, sealed):
     """Turn a private file of labels into one that can be public."""
     with open(plain, encoding="utf8", newline="") as f, open(sealed, "w", encoding="utf8", newline="") as g:
         rows = csv.DictReader(f)
-        out = csv.DictWriter(g, rows.fieldnames, lineterminator="\n")
+        out = csv.DictWriter(g, FIELDS, extrasaction="ignore", lineterminator="\n")
         out.writeheader()
         for row in rows:
             for side in ("old", "new"):

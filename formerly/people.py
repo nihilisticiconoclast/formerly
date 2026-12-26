@@ -14,6 +14,15 @@ HIS = re.compile(r"\b(?:himself|his\s+(?:said|former|present|wife|first|surname|
 HER = re.compile(r"\bher\s+(?:said|former|present|husband|first|surname|own|maiden)\b|\bherself\b", re.I)
 
 
+BORN_BRITISH = re.compile(r"natural\W{0,3}\s*born|British\s*[- ]born|born\s+British|\bby\s+birth\b", re.I)
+
+
+def nationality(change):
+    """How they say they came to be British: "born", "naturalised", "mixed" for a family of both, or ""."""
+    born = bool(BORN_BRITISH.search(change["text"]))
+    return "mixed" if born and change["naturalised"] else "born" if born else "naturalised" if change["naturalised"] else ""
+
+
 def parts(name):
     """Every whole piece of a surname: Plum-Gravel gives plum, gravel and plumgravel."""
     words = [letters(w) for w in re.split(r"[\s-]+", name)]
@@ -57,14 +66,14 @@ def describe(changes, ordinary):
     for c in changes:
         c["foreign"] = len(c["old_key"]) > 1 and sound.foreign(c["old_key"])
         c["keeps"] = keeps_old_name(c)
-        # Adding a name, or altering one letter, keeps the first letter by accident. Leave both out of the test.
+        # If you only add a name, or alter one letter, your first letter looks after itself. Leave both out of the test.
         c["counts"] = not c["keeps"] and not near(c["old_key"], c["new_key"], 1)
     return sound
 
 
 GROUPS = (                                                   # id, label, who is in it
     ("children", "Children, by a guardian", lambda c: c["sex"] == "child" and not c["foreign"]),
-    ("women_unstated", "Women, no more said", lambda c: c["sex"] == "woman" and not c["who"] and not c["foreign"]),
+    ("women_unstated", "Women, status not given", lambda c: c["sex"] == "woman" and not c["who"] and not c["foreign"]),
     ("single", "Single women", lambda c: c["who"] == "single woman" and not c["foreign"]),
     ("wives", "Wives", lambda c: c["who"] == "wife" and not c["foreign"]),
     ("divorced", "Divorced women", lambda c: c["who"] == "divorced" and not c["foreign"]),

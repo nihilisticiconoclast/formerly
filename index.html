@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formerly: what a first letter says about a change of name</title>
+<meta name="description" content="Changes of surname announced in the London Gazette from 1910 to 1960, and the one letter that tells you whether the new name was invented or borrowed.">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/nihilisticiconoclast/cuddly-lamp@main/assets/tokens.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400..600&display=swap">
+<style>
+/* Layout only. Colour, type and edges come from the house tokens; the fallbacks keep the page readable without them. */
+*{box-sizing:border-box}
+body{background:var(--paper,#EDE7D3);color:var(--ink,#4A3823);font-family:var(--font-body,system-ui,sans-serif);margin:0;line-height:1.6;overflow-x:clip}
+.sheet{max-width:1680px;margin:0 auto;padding:clamp(18px,2.6vw,48px) clamp(18px,3.2vw,60px) clamp(18px,3.2vw,60px)}
+.masthead{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:var(--rule,1px solid #b9a98b);padding-bottom:10px;margin-bottom:clamp(22px,2.6vw,42px)}
+.brand{display:flex;align-items:center;gap:.7rem}
+.brand .sig{width:62px}.brand .sig svg{width:62px;height:auto;display:block}
+.brand .wordmark,.masthead nav a{font-family:var(--font-data,monospace);font-size:.8rem}
+.brand .wordmark{letter-spacing:.14em;text-transform:uppercase;color:var(--contour,#7A5C3E);line-height:1.35}
+.masthead nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.3rem 1.3rem}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(20px,3.4vw,64px);align-items:end}
+.hero h1{margin-bottom:.1em}
+.deck{font-family:var(--font-display,Georgia,serif);font-size:clamp(1.5rem,1.1rem + 1.6vw,2.4rem);line-height:1.16;font-weight:480;max-width:24ch;margin:0}
+.hero .lede{max-width:66ch;font-size:clamp(1.05rem,1rem + .25vw,1.22rem);line-height:1.52}
+.hero .lede:last-child{margin-bottom:.1em}
+section{margin-top:clamp(40px,5.4vw,88px)}
+.hero + section{margin-top:clamp(30px,3.6vw,58px)}
+section h2{margin-bottom:.4em}
+.columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,72px)}
+.columns.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.columns h3{font-size:1.25rem;margin:0 0 .5em}
+.clipping{margin:0;padding:.8rem 0 .7rem;border-top:3px double var(--index,#5A4225);border-bottom:3px double var(--index,#5A4225);font-family:var(--font-display,Georgia,serif);align-self:start}
+.clipping p{margin:0 0 .4rem;max-width:none}
+.clipping .dateline{text-align:center;letter-spacing:.1em;font-size:.86rem}
+.clipping .words{font-size:1.12rem;line-height:1.42}
+.clipping figcaption{font-family:var(--font-body,sans-serif);font-size:.95rem;line-height:1.5;border-top:var(--rule,1px solid #b9a98b);padding-top:.6rem;margin-top:.7rem}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(20px,3.4vw,64px)}
+.panel{margin:0}
+.panel header{display:flex;align-items:flex-end;gap:.9rem;min-height:4.4rem;margin-bottom:.6rem}
+.panel .big{font-family:var(--font-display,Georgia,serif);font-size:clamp(3.4rem,2.7rem + 2vw,5rem);line-height:.82;letter-spacing:-.03em;font-weight:500}
+.panel .what{font-family:var(--font-display,Georgia,serif);font-style:italic;font-size:clamp(1.12rem,1rem + .5vw,1.45rem);line-height:1.2}
+.panel .count,.key{font-family:var(--font-data,monospace);font-size:.84rem;color:var(--contour,#7A5C3E);line-height:1.5}
+.key{margin:0 0 1.2rem;max-width:none}
+.key b{font-weight:500}.kept{color:var(--route,#C0432B)}.changed{color:var(--incident,#3E7C8C)}
+canvas,svg.range{display:block;width:100%}
+.look{display:grid;grid-template-columns:minmax(230px,330px) minmax(0,1fr);gap:.4rem clamp(20px,3vw,48px);align-items:start;border-top:var(--rule,1px solid #b9a98b);margin-top:1.4rem;padding-top:1.1rem}
+.look label{font-weight:600;display:block;margin-bottom:.35rem}
+.look input{width:100%;font:inherit;font-size:1.15rem;color:inherit;background:transparent;border:1px solid var(--index,#5A4225);border-radius:0;padding:.55rem .7rem}
+.look input::placeholder{color:var(--contour,#7A5C3E);opacity:.75}
+.look input:focus-visible,.try button:focus-visible,summary:focus-visible{outline:2px solid var(--incident,#3E7C8C);outline-offset:2px}
+.try{margin-top:.5rem;display:flex;flex-wrap:wrap;gap:.1rem .9rem}
+.try button{font:inherit;font-size:.95rem;color:var(--incident,#3E7C8C);background:none;border:0;padding:.3rem 0;text-decoration:underline;text-underline-offset:2px;cursor:pointer;min-height:34px}
+.answer{min-height:8rem}.answer p{max-width:70ch;margin:0 0 .6rem}.answer p:first-child{font-size:1.15rem;line-height:1.45}
+.sky{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,2.6vw,44px)}
+.lists{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6rem clamp(18px,4vw,72px);margin:1.6rem 0 1.4rem}
+.lists h3{font-size:1.15rem;line-height:1.15;min-height:2.3em;margin:0 0 .5rem;display:flex;align-items:flex-end}
+.lists ol{list-style:none;margin:0;padding:.55rem 0 0;border-top:1px solid var(--index,#5A4225);font-family:var(--font-display,Georgia,serif);font-size:clamp(1.2rem,1rem + .9vw,1.75rem);line-height:1.32}
+.lists .shared{text-decoration:underline;text-decoration-color:var(--incident,#3E7C8C);text-decoration-thickness:3px;text-underline-offset:.16em}
+details{margin-top:1rem}summary{cursor:pointer;color:var(--incident,#3E7C8C);min-height:34px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font-family:var(--font-data,monospace);font-size:.84rem;margin:.7rem 0;min-width:620px}
+th,td{text-align:right;padding:.4rem 0 .4rem 1.4rem;border-top:var(--rule,1px solid #b9a98b);white-space:nowrap}th:first-child,td:first-child{text-align:left;padding-left:0}th{font-weight:500;color:var(--contour,#7A5C3E)}
+.tail{position:relative;height:clamp(150px,17vw,260px);margin:0 calc(50% - 50vw);overflow:clip}      /* the seeded doodle ends the page, clear of the text */
+footer{border-top:var(--rule,1px solid #b9a98b);padding-top:1.2rem;font-size:.92rem}footer p{max-width:none}
+.trouble{border-left:3px solid var(--route,#C0432B);padding-left:.9rem}
+@media(min-width:1240px){.plate{display:grid}.sky,.range{grid-area:1/1}.sky{width:55%;align-self:start;z-index:1}.sky p{font-size:.98rem}}   /* the text sits in the sky */
+@media(max-width:980px){.hero,.columns,.columns.two{grid-template-columns:minmax(0,1fr)}.hero .lede:first-child{margin-top:1rem}.columns>*+*{margin-top:1.4rem}}
+@media(max-width:700px){.pair,.look,.sky{grid-template-columns:minmax(0,1fr)}.lists{grid-template-columns:repeat(2,minmax(0,1fr))}.lists h3{min-height:3.45em}.panel header{min-height:0}.masthead nav a:not(:last-child){display:none}}
+</style>
+</head>
+<body data-seed="formerly">
+<div class="sheet">
+
+<div class="masthead">
+  <div class="brand"><span class="sig" id="sig"></span><span class="wordmark">London Gazette<br>1910–1960</span></div>
+  <nav><a href="#letters">First letters</a><a href="#borrowed">Borrowed or invented</a><a href="#method">How it was read</a><a href="https://github.com/nihilisticiconoclast/formerly">Code and data</a></nav>
+</div>
+
+<main>
+<div class="hero">
+  <div>
+    <h1>Formerly</h1>
+    <p class="deck">You can tell why people changed their name by whether they kept the first letter.</p>
+  </div>
+  <div>
+    <p class="lede">If you changed your surname and wanted it on the record, you announced it in the London Gazette, the state’s own newspaper. This page has read those notices from 1910 to 1960: <span data-n="changes">65,389</span> changes of name.</p>
+    <p class="lede">Men leaving a foreign-sounding name kept its first letter about two times in three. Single women leaving an ordinary one barely beat chance. The men were making a name up, and held on to what they could of the old one. The women weren’t making anything up. They were taking a name that already belonged to somebody.</p>
+  </div>
+</div>
+
+<section id="letters">
+  <h2>The staircase</h2>
+  <p class="key">Across: the first letter given up. Down: the first letter taken. One stitch is one notice, and a full square is 110 or more. <b class="kept">Red kept the letter.</b> <b class="changed">Teal changed it.</b> Luck is what you’d get by dealing the same new names back out at random.</p>
+  <div class="pair">
+    <figure class="panel">
+      <header><span class="big kept"><span data-n="hiding-share">64%</span></span><div><div class="what">kept their first letter: men leaving a foreign-sounding surname</div><div class="count"><span data-n="hiding-people">14,415</span> men. Luck would give <span data-n="hiding-luck">6.7%</span></div></div></header>
+      <canvas id="g0" role="img" aria-label="Grid of 26 first letters given up against 26 first letters taken. A solid diagonal runs from corner to corner, because most of these men kept their first letter."></canvas>
+    </figure>
+    <figure class="panel">
+      <header><span class="big kept"><span data-n="single-share">8%</span></span><div><div class="what">kept theirs: single women leaving an ordinary surname</div><div class="count"><span data-n="single-people">12,477</span> women. Luck would give <span data-n="single-luck">6.5%</span></div></div></header>
+      <canvas id="g1" role="img" aria-label="The same grid for single women. There is no diagonal. The stitches make an even plaid, darkest at common letters such as B, H, S and W."></canvas>
+    </figure>
+  </div>
+  <div class="look">
+    <div><label for="name">Look up a surname</label><input id="name" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Cohen"><div class="try" id="try"></div></div>
+    <div class="answer" id="answer" aria-live="polite"><p>Type a surname to see how many people left it and how many took it. Its first letter is outlined in both grids.</p><p>Balls became Ball <span data-n="balls-ball">20</span> times. Daft became Deft <span data-n="daft-deft">6</span> times. Pigg lost <span data-n="pigg-left">28</span> people and gained none.</p></div>
+  </div>
+  <div class="columns" style="margin-top:1.4rem">
+    <div><h3>Off the staircase</h3><p>Two squares away from the diagonal show the same instinct. K to C holds <span data-n="kc-people">279</span> men where luck would send <span data-n="kc-luck">100</span>: they gave up the letter and kept the sound, as Klein did when it became Clyne. S to T holds <span data-n="st-people">80</span> against <span data-n="st-luck">48</span>, and most of those were called Schneider, which is German for tailor. They became Taylor.</p></div>
+    <div><h3>British already</h3><p>The names sounded foreign. The men mostly weren’t. Of those who said how they came to be British, <span data-n="born-all">67%</span> had been born British, and in the Second World War it was <span data-n="born-wartime">86%</span>. Foreigners couldn’t do this without permission: <a href="https://www.thegazette.co.uk/all-notices/content/101365">enemy aliens lost the right to change their names in 1916, and everyone else from abroad in 1919</a>.</p></div>
+    <figure class="clipping">
+      <p class="dateline">TUESDAY, 17 JULY, 1917</p>
+      <p class="words">“…henceforth Our House and Family shall be styled and known as the House and Family of Windsor…”</p>
+      <figcaption>The best-known change is in there too. The King gave up his family’s German name and titles in the same newspaper, in much the same solicitor’s English. Saxe-Coburg and Gotha became Windsor, so he didn’t keep the S.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="borrowed">
+  <h2>Borrowed or invented</h2>
+  <div class="plate" id="plate">
+    <div class="sky" id="sky">
+      <div>
+        <p>If you make a name up, you can keep your initials, your signature and the monogram on your luggage. If you take somebody else’s, you get whatever letter they had. So an invented name should lean towards the old one, and a borrowed name should land anywhere.</p>
+        <p>Children are the test. When a guardian changes a child’s surname, the new one usually belongs to the family the child now lives with: in <span data-n="guardian">74%</span> of these notices an adult in the same paragraph already has it. Children kept their first letter <span data-n="children-exact">6.6%</span> of the time. Luck would give <span data-n="children-luck">6.5%</span>.</p>
+      </div>
+      <div>
+        <p>So luck is sea level in this picture. Women leaving ordinary surnames are low islands, whether the notice calls them single, married, widowed or divorced. Men leaving foreign-sounding ones are the mountains.</p>
+        <p>The peaks in between are mixtures. Women leaving foreign-sounding names kept the letter <span data-n="women_foreign-share">42%</span> of the time, so it isn’t that women didn’t care about initials. It’s what you’d expect if about <span data-n="mix">six</span> in ten were inventing and the rest borrowing. The first letter can say how much of a crowd was doing which, though never which person.</p>
+      </div>
+    </div>
+    <svg class="range" id="range" role="img" aria-labelledby="range-title range-text"><title id="range-title">How often each group kept its first letter, drawn as mountains above a sea level of luck</title><desc id="range-text">Children, and women leaving ordinary surnames, are low islands between 7 and 10 per cent. Men with ordinary surnames reach 26 per cent, women leaving foreign-sounding surnames 42, men leaving them 64, and men who say they were naturalised 67.</desc></svg>
+  </div>
+  <p class="key" style="margin-top:.7rem">Height is the share who kept their first letter, measured up from luck. Width means nothing. The small figure is how many people.</p>
+  <details><summary>The numbers behind the mountains</summary><div class="scroll"><table id="table"></table></div><p>Most men belong to one group. The exception is the naturalised: <span data-n="overlap">99%</span> of them are also in the group above.</p></details>
+
+  <h3 style="margin-top:2.6rem">The names they took</h3>
+  <p>The surnames themselves are a second check. The dead make a good yardstick: <span data-n="dead">307,591</span> people whose estates were advertised in the same newspaper, and who mostly hadn’t picked their names. A name is underlined if it’s also in the dead’s top ten.</p>
+  <div class="lists" id="lists"></div>
+  <div class="columns two">
+    <div>
+      <p>Single women’s names look like the phone book, because in effect they are: <span data-n="single-in-top-ten">seven</span> of their ten are in the dead’s top ten as well. Of the men’s ten, <span data-n="hiding-in-top-ten">none</span> are. They went for short and smart. If they’d drawn names at random, <span data-n="hiding-jones-luck">150</span> of them would have become Jones. <span data-n="hiding-jones">11</span> did.</p>
+      <p>On a scale where 1 means you couldn’t tell a group’s new names from names drawn blind out of the dead, children score <span data-n="children-distance">1.2</span>, single women <span data-n="single-distance">1.2</span> and these men <span data-n="hiding-distance">8.7</span>.</p>
+    </div>
+    <div>
+      <p>Whose names were the women taking? The notices don’t give a reason. <a href="https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/changes-of-name/">The National Archives’ guide</a> says that when divorce was harder to get, some people used a new partner’s surname to pass as married and to make their children look legitimate. <span data-n="single_with_children">206</span> of these single women brought children into the new name with them.</p>
+      <p>A man they couldn’t marry is the likeliest answer for most of them. Some will have been taking a stepfather’s or a foster family’s name, which would look the same from here. It proves nothing about any one of them, which is another reason nobody is named.</p>
+    </div>
+  </div>
+</section>
+
+<section id="method">
+  <h2>How it was read</h2>
+  <div class="columns">
+    <div>
+      <h3>Reading the notices</h3>
+      <p>A small program walks through each notice from left to right with two piles, old and new. <em>Renounced</em>, <em>heretofore</em> and <em>in lieu of</em> put the next name on the old pile. <em>Assumed</em>, <em>henceforth</em> and <em>in lieu thereof</em> put it on the new one.</p>
+      <p>It was then frozen and marked once on <span data-n="exam-paragraphs">240</span> passages it had never seen. It gave <span data-n="exam-right">206</span> pairs of surnames and all of them were right. It missed <span data-n="exam-missed">4</span> of the <span data-n="exam-changes">210</span> changes that were there. The answers it was marked against came from Claude, the AI that also wrote the program, reading each passage first. No person has checked them yet.</p>
+    </div>
+    <div>
+      <h3>What “foreign-sounding” means</h3>
+      <p>Nobody typed in a list. A surname counts if it was at least three times as common among people whose notices say they’d been naturalised as it was among the dead. For rare names the spelling fills in. On people it hadn’t seen, the rule picked out <span data-n="caught">83%</span> of the naturalised and <span data-n="flagged">2.8%</span> of the dead.</p>
+      <p>Where a notice doesn’t say who somebody is, men and women are told apart by first name. People who only added a name to their own, or altered one letter, are left out of the letter count, because their first letter looks after itself.</p>
+    </div>
+    <div>
+      <h3>What’s missing</h3>
+      <p>Only advertised changes are here. You could always change your name just by using a new one, and many people did. The text covers <span data-n="issues">5,335</span> issues, about <span data-n="papers-held">95%</span> of the regular Tuesday and Friday papers. The rest, and the supplements, aren’t in the source. One notice can cover a whole family and still counts once.</p>
+      <p>Some of these people may be alive. There are no first names, addresses or exact dates here or in the repository, and a surname appears only if at least three people left it or took it.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="tail"><div class="doodle" id="doodle"></div></div>
+<footer>
+  <p>Text of the Gazette: <a href="https://github.com/jburnford/ocr_11">ocr_11</a>, Jim Clifford, HGIS Lab, University of Saskatchewan. Contains public sector information from The Gazette (thegazette.co.uk), licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Code, counts and the marked notices: <a href="https://github.com/nihilisticiconoclast/formerly">nihilisticiconoclast/formerly</a>.</p>
+</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/gh/nihilisticiconoclast/cuddly-lamp@main/assets/tunnel-figure.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  if (window.TunnelFigure) {                       // the page works without the house logo, so don't depend on it
+    $('sig').innerHTML = TunnelFigure.tunnelFigureSVG(null, { variant: 'mark' });
+    $('doodle').innerHTML = TunnelFigure.tunnelFigureSVG(document.body.dataset.seed, { variant: 'doodle' });
+    var side = TunnelFigure.placeDoodle($('doodle')).side === 'left' ? '-22%' : '22%';         // the text runs the full width, so the doodle gets its own space at the end
+    $('doodle').style.top = '50%'; $('doodle').style.bottom = 'auto'; $('doodle').style.transform = 'translate(' + side + ', -50%)';
+  }
+
+  var css = getComputedStyle(document.documentElement);
+  var tone = function (name, spare) { return css.getPropertyValue(name).trim() || spare; };
+  var PAPER = tone('--paper', '#EDE7D3'), INK = tone('--ink', '#4A3823'), CONTOUR = tone('--contour', '#7A5C3E'),
+      INDEX = tone('--index', '#5A4225'), TEAL = tone('--incident', '#3E7C8C'), AMBER = tone('--amber', '#E0922B'), RED = tone('--route', '#C0432B');
+  var DISPLAY = tone('--font-display', 'Georgia, serif'), DATA = tone('--font-data', 'monospace');
+  var AZ = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', FULL = 110;
+  var say = function (n) { return n.toLocaleString('en-GB'); };
+  var chosen = -1, data = null, drawn = [], welcome = $('answer').innerHTML;
+  function random(seed) { return function () { seed = seed * 16807 % 2147483647; return seed / 2147483647; }; }
+
+  // ------------------------------------------------------------------ the two grids
+  function drawGrid(k) {
+    var canvas = $('g' + k), counts = data.grids[k ? 'single' : 'hiding'], w = canvas.clientWidth;
+    var left = 17, top = 19, cw = (w - left) / 26, ch = cw * (w > 460 ? 0.72 : 0.9), h = top + ch * 26 + 2;
+    var dpr = Math.max(2, Math.min(3, window.devicePixelRatio || 1)), back = document.createElement('canvas'), x = back.getContext('2d'), rng = random(7 + k);
+    canvas.style.height = h + 'px'; back.width = Math.round(w * dpr); back.height = Math.round(h * dpr); x.scale(dpr, dpr);
+    x.font = '12px ' + DATA; x.textAlign = 'center'; x.fillStyle = CONTOUR;
+    for (var i = 0; i < 26; i++) { x.fillText(AZ[i], left + cw * (i + 0.5), 12); x.fillText(AZ[i], 6, top + ch * (i + 0.5) + 4); }
+    x.globalAlpha = 0.09;
+    for (i = 0; i < 26; i++) for (var j = 0; j < 26; j++) x.fillRect(left + i * cw + 0.5, top + j * ch + 0.5, cw - 1, ch - 1);
+    x.globalAlpha = 1;
+    var pw = (cw - 1.6) / 11, ph = (ch - 1.6) / 10;
+    for (i = 0; i < 26; i++) for (j = 0; j < 26; j++) {
+      var n = Math.min(counts[i][j], FULL), slots = [], a;
+      for (a = 0; a < FULL; a++) slots.push(a);
+      x.fillStyle = i === j ? RED : TEAL;
+      for (a = 0; a < n; a++) {
+        var b = a + Math.floor(rng() * (FULL - a)), s = slots[b]; slots[b] = slots[a];
+        x.fillRect(left + i * cw + 0.8 + (s % 11) * pw, top + j * ch + 0.8 + Math.floor(s / 11) * ph, pw * 0.94, ph * 0.94);
+      }
+    }
+    drawn[k] = { back: back, left: left, top: top, cw: cw, ch: ch, dpr: dpr, w: w };
+    finishGrid(k);
+  }
+  function finishGrid(k) {                         // the labels, and the outline round the chosen letter
+    var d = drawn[k], canvas = $('g' + k); if (!d) return;
+    var X = function (u) { return d.left + d.cw * u; }, Y = function (v) { return d.top + d.ch * v; }, small = d.w < 460;
+    canvas.width = d.back.width; canvas.height = d.back.height;
+    var x = canvas.getContext('2d'); x.drawImage(d.back, 0, 0); x.scale(d.dpr, d.dpr);
+    if (chosen >= 0) { x.strokeStyle = INK; x.lineWidth = 2; x.strokeRect(X(chosen) - 0.5, Y(0) - 0.5, d.cw + 1, d.ch * 26 + 1); }
+    function note(text, u, v, align) {
+      x.font = 'italic ' + (small ? 14 : 18) + 'px ' + DISPLAY; x.textAlign = align; x.lineJoin = 'round';
+      x.lineWidth = small ? 5 : 7; x.strokeStyle = PAPER; x.strokeText(text, X(u), Y(v)); x.fillStyle = INK; x.fillText(text, X(u), Y(v));
+    }
+    function pointer(u1, v1, u2, v2) { x.strokeStyle = PAPER; x.lineWidth = 3.5; line(); x.strokeStyle = INK; x.lineWidth = 1.1; line();
+      function line() { x.beginPath(); x.moveTo(X(u1), Y(v1)); x.lineTo(X(u2), Y(v2)); x.stroke(); } }
+    if (k) { note('no staircase', 15.2, 17, 'right'); return; }
+    note('the staircase', 14.6, 17, 'right');
+    note('K to C kept the sound', 13, 5.7, 'left'); pointer(12.9, 5.1, 11.1, 2.9);
+    note('Schneider became Taylor', 16.8, 22.4, 'right'); pointer(17, 21.6, 18.4, 20.1);
+  }
+
+  // ------------------------------------------------------------- the surname look-up
+  var letters = function (s) { return s.normalize('NFKD').toLowerCase().replace(/[^a-z]/g, ''); };
+  function list(items) { return items.length < 2 ? items.join('') : items.slice(0, -1).join(', ') + ' and ' + items[items.length - 1]; }
+  function lookUp() {
+    var typed = $('name').value.trim(), key = letters(typed), answer = $('answer');
+    chosen = key ? AZ.indexOf(key[0].toUpperCase()) : -1; finishGrid(0); finishGrid(1);
+    if (!key) { answer.innerHTML = welcome; return; }
+    answer.textContent = '';
+    var add = function (text) { var p = document.createElement('p'); p.textContent = text; answer.appendChild(p); };
+    var some = function (n) { return n > 0 ? say(n) : n ? 'one or two' : 'nobody'; };        // -1 means one or two
+    var hit = Object.prototype.hasOwnProperty.call(data.names, key) ? data.names[key] : null;
+    if (hit) {
+      var text = hit[0] + ': ' + some(hit[1]) + ' left it and ' + some(hit[2]) + ' took it.';
+      if (hit[3].length) text += ' They went most often to ' + list(hit[3].map(function (s) { return s[0] + ' (' + s[1] + ')'; })) + '.';
+      add(text);
+    } else if (key.length > 1) add('Fewer than three people left ' + typed + ' or took it, so it isn’t listed. Anybody who did could be traced.');
+    var L = AZ[chosen], total = function (g) { return data.grids[g][chosen].reduce(function (a, b) { return a + b; }, 0); };
+    var men = total('hiding'), women = total('single'), rate = function (g, n) { return Math.round(100 * data.grids[g][chosen][chosen] / n) + '%'; }, bits = [];
+    if (men >= 20) bits.push('Of ' + say(men) + ' men leaving foreign-sounding ' + L + ' names, ' + rate('hiding', men) + ' kept the ' + L + '.');
+    if (women >= 20) bits.push('Of ' + say(women) + ' single women leaving ordinary ' + L + ' names, ' + rate('single', women) + ' kept it.');
+    if (bits.length) add(bits.join(' '));
+  }
+
+  // -------------------------------------------------------------------- the mountains
+  // Drawn like the plates of comparative heights in old atlases: outline, one ridge, and shading on the side away from the light.
+  var LABEL = { children: ['Children,', 'by a guardian'], women_unstated: ['Women, status', 'not given'], single: ['Single women'], wives: ['Wives'], divorced: ['Divorced', 'women'],
+    widows: ['Widows'], men: ['Men leaving', 'ordinary surnames'], women_foreign: ['Women leaving', 'foreign-sounding', 'surnames'], hiding: ['Men leaving', 'foreign-sounding', 'surnames'], naturalised: ['Men who say', 'they were', 'naturalised'] };
+  var ISLANDS = ['children', 'women_unstated', 'single', 'wives', 'divorced', 'widows'];
+  function wander(rng) {                           // a smooth, uneven line between about -1 and 1
+    var waves = [[1.7, 0.5], [4.1, 0.3], [8.7, 0.17], [17.3, 0.1], [31, 0.05]].map(function (w) { return [w[0] * (0.8 + rng() * 0.5) * Math.PI, w[1], rng() * 6.283]; });
+    return function (t) { return waves.reduce(function (s, w) { return s + w[1] * Math.sin(w[0] * t + w[2]); }, 0); };
+  }
+  function mountain(px, py, west, east, sea, amberLine, seed) {
+    var rng = random(seed), tall = sea - py, base = west + east, l = wander(rng), r = wander(rng), c = wander(rng), out = [];
+    var rough = function (t) { return Math.pow(1 - t, 0.7) * Math.min(1, 0.25 + t * 5) * base * 0.055; };
+    var slope = function (t) { return 0.62 * Math.pow(1 - t, 1.5) + 0.38 * (1 - t); };
+    var L = function (t) { return px - west * slope(t) + rough(t) * l(t); }, R = function (t) { return px + east * slope(t) + rough(t) * r(t); };
+    var C = function (t) { var x = px + base * (1 - t) * 0.05 + Math.pow(1 - t, 0.8) * base * 0.1 * c(t); return Math.max(L(t) + (R(t) - L(t)) * 0.16, Math.min(R(t) - (R(t) - L(t)) * 0.16, x)); };
+    var Y = function (t) { return sea - tall * t; }, at = function (x, y) { return x.toFixed(1) + ' ' + y.toFixed(1); };
+    var steps = Math.max(6, Math.min(70, Math.round(tall / 5))), west_side = [], east_side = [], ridge = [];
+    for (var i = 0; i <= steps; i++) { var t = i / steps; west_side.push(at(L(t), Y(t))); east_side.push(at(R(t), Y(t))); ridge.push(at(C(t), Y(t))); }
+    var outline = 'M' + west_side.join('L') + 'L' + east_side.slice().reverse().join('L');
+    out.push('<path d="' + outline + 'Z" fill="' + PAPER + '"/>');
+    out.push('<path d="M' + ridge.join('L') + 'L' + east_side.slice().reverse().join('L') + 'Z" fill="' + CONTOUR + '" opacity=".1"/>');
+    var strokes = { low: '', high: '' }, gap = tall > 60 ? 3.6 : 2.6;
+    function stroke(x0, y0, x1, y1, bend) { strokes[y0 < amberLine ? 'high' : 'low'] += 'M' + at(x0, y0) + 'Q' + at((x0 + x1) / 2 + bend, (y0 + y1) / 2 - bend) + ' ' + at(x1, y1); }
+    for (var y = py + 5; y < sea; y += gap * (0.8 + rng() * 0.4)) {                              // the shaded side, falling away from the ridge
+      t = (sea - y) / tall; var fall = 0.13 + 0.05 * rng(), end = t - fall, reach = end < 0 ? t / fall : 1, x0 = C(t), x1 = R(Math.max(0, end));
+      reach *= rng() < 0.3 ? 0.5 + rng() * 0.35 : 1;
+      stroke(x0, y, x0 + (x1 - x0) * reach, y + tall * fall * reach, (x1 - x0) * 0.05);
+    }
+    if (tall > 60) [0.86, 0.66, 0.45, 0.25].forEach(function (from, n) {                         // spurs on the lit side, each with a little shade of its own
+      if (tall * from < 40) return;
+      var x0 = C(from), y0 = Y(from), foot = Math.max(0.02, from - 0.34 - rng() * 0.12), x1 = L(foot) + (C(foot) - L(foot)) * (0.3 + rng() * 0.25), bend = wander(rng), spur = [];
+      for (var i = 0; i <= 16; i++) { var u = i / 16; spur.push([x0 + (x1 - x0) * Math.pow(u, 1.15) + bend(u) * base * 0.022 * Math.sin(u * 3.14), y0 + (Y(foot) - y0) * u]); }
+      out.push('<path d="M' + spur.map(function (p) { return at(p[0], p[1]); }).join('L') + '" fill="none" stroke="' + INDEX + '" stroke-width=".9" opacity=".8"/>');
+      for (var q = 0.04; q < 0.97; q += gap * 1.15 / Math.max(20, Y(foot) - y0)) {
+        var f = q * 16, a = Math.floor(f), g = f - a, sx = spur[a][0] + (spur[a + 1][0] - spur[a][0]) * g, sy = spur[a][1] + (spur[a + 1][1] - spur[a][1]) * g, len = Math.min((C(Math.max(0, (sea - sy) / tall)) - sx) * 0.42, base * 0.085) * (0.35 + 0.65 * Math.sin(q * 2.7 + 0.35)) * (0.7 + rng() * 0.5);
+        if (len > 2) stroke(sx, sy, sx + len, sy + len * 0.95, len * 0.05);
+      }
+    });
+    out.push('<path d="' + strokes.low + '" fill="none" stroke="' + CONTOUR + '" stroke-width=".85" opacity=".85"/>');
+    if (strokes.high) out.push('<path d="' + strokes.high + '" fill="none" stroke="' + AMBER + '" stroke-width="1.35"/>');
+    out.push('<path d="M' + ridge.join('L') + '" fill="none" stroke="' + INDEX + '" stroke-width="1.1"/><path d="' + outline + '" fill="none" stroke="' + INDEX + '" stroke-width="1.5" stroke-linejoin="round"/>');
+    return out.join('');
+  }
+  function drawRange() {
+    var svg = $('range'), W = $('plate').clientWidth, sky = $('sky').offsetHeight, inSky = getComputedStyle($('plate')).display === 'grid', small = W < 620, shared = W < 1000;
+    var font = small ? 14 : shared ? 16 : Math.max(14.5, Math.min(18, W / 78)), line = font * 1.13, H = inSky ? sky + 200 : small ? 468 : 524;
+    var sea = H - 58, peak = line * 3 + 46, luck = 6.5, highest = 67.1, out = [], notes = [], by = {};
+    var y = function (v) { return sea - (v - luck) / (highest - luck) * (sea - peak); };
+    data.groups.forEach(function (g) { by[g.id] = g; });
+    var words = svg.querySelectorAll('title,desc'), keep = Array.prototype.map.call(words, function (n) { return n.outerHTML; }).join('');
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.style.height = H + 'px';
+
+    var rng = random(23);
+    for (var d = 0; d < 6; d++) {                  // the sea, in broken strokes that thin out with depth
+      var path = '', x = -20 * rng(), yy = sea + 6 + d * 6.2;
+      while (x < W) { var n = 1 + Math.floor(rng() * (7 - d)); path += 'M' + x.toFixed(1) + ' ' + yy.toFixed(1); for (var s = 0; s < n; s++) path += 'q3.5 -2.6 7 0t7 0'; x += n * 14 + 6 + rng() * (10 + d * 16); }
+      out.push('<path d="' + path + '" fill="none" stroke="' + TEAL + '" stroke-width="1" opacity="' + (0.85 - d * 0.11).toFixed(2) + '"/>');
+    }
+    function text(x, bottom, anchor, share, lines, people) {
+      var top = bottom - (people ? 16 : 0) - (lines.length - 1) * line, t = '<text text-anchor="' + anchor + '" stroke="' + PAPER + '" stroke-width="5" stroke-linejoin="round" paint-order="stroke" fill="' + INK + '">';
+      var row = function (yy, face, content) { t += '<tspan x="' + x.toFixed(1) + '" y="' + yy.toFixed(1) + '" ' + face + '>' + content + '</tspan>'; };
+      row(top - line - 1, 'font-family="' + esc(DATA) + '" font-weight="600" font-size="' + (font + 1).toFixed(1) + '"', share);
+      lines.forEach(function (s, k) { row(top + k * line, 'font-family="' + esc(DISPLAY) + '" font-style="italic" font-size="' + font.toFixed(1) + '"', s); });
+      if (people) row(bottom, 'font-family="' + esc(DATA) + '" font-size="12" fill="' + CONTOUR + '"', say(people));
+      notes.push(t + '</text>');
+    }
+    var percent = function (m) { return Math.round(m.share) + '%'; };
+    var span = W * (small ? 0.36 : shared ? 0.42 : 0.55), room = span / ISLANDS.length, wide = Math.min(room * 0.4, 48);
+    ISLANDS.forEach(function (id, i) {
+      var m = by[id], mid = room * (i + 0.5);
+      out.push(mountain(mid + (i % 2 ? 4 : -3) * wide / 40, Math.min(sea - 1.2, y(m.share)), wide, wide, sea, 0, 31 + i));
+      if (!shared) text(mid, y(m.share) - 11, 'middle', percent(m), LABEL[id], m.people);
+    });
+    if (shared) text(small ? 2 : span / 2, y(10.1) - 12, small ? 'start' : 'middle', '7–10%', small ? ['Children, and', 'women leaving', 'ordinary names'] : ['Children, and women', 'leaving ordinary surnames']);
+    var where = small ? { men: [0.475, 0.12, 0.12], women_foreign: [0.625, 0.12, 0.12], hiding: [0.79, 0.16, 0.15], naturalised: [0.925, 0.1, 0.075] }
+      : shared ? { men: [0.52, 0.09, 0.09], women_foreign: [0.665, 0.09, 0.1], hiding: [0.82, 0.13, 0.12], naturalised: [0.94, 0.08, 0.06] }
+      : { men: [0.622, 0.072, 0.078], women_foreign: [0.733, 0.08, 0.085], hiding: [0.853, 0.115, 0.1], naturalised: [0.951, 0.07, 0.049] };
+    ['naturalised', 'hiding', 'women_foreign', 'men'].forEach(function (id, i) { var m = by[id], p = where[id]; out.push(mountain(W * p[0], y(m.share), W * p[1], W * p[2], sea, y(45), 53 + i)); });
+    out.push('<line x1="0" x2="' + W + '" y1="' + sea + '" y2="' + sea + '" stroke="' + TEAL + '" stroke-width="1.8"/>');
+    ['men', 'women_foreign', 'hiding', 'naturalised'].forEach(function (id) {
+      var m = by[id], x = W * where[id][0], top = y(m.share), last = id === 'naturalised';
+      if (shared && !last) text(x - (id === 'hiding' ? 14 : 4), top + (id === 'hiding' ? 38 : -4), 'end', percent(m), LABEL[id], small ? 0 : m.people);
+      else text(last ? W - 2 : x, top - 11, last ? 'end' : 'middle', percent(m), LABEL[id], small ? 0 : m.people);
+    });
+    notes.push('<text x="' + (small ? 2 : 4) + '" y="' + (H - 4) + '" font-family="' + esc(DATA) + '" font-size="12" fill="' + TEAL + '" stroke="' + PAPER + '" stroke-width="5" paint-order="stroke">sea level: luck, about 6.5%</text>');
+    svg.innerHTML = keep + out.join('') + notes.join('');
+  }
+  function esc(s) { return s.replace(/"/g, "'"); }
+
+  // --------------------------------------------------------------- the lists and the table
+  function fillLists() {
+    var dead = data.taken.dead.map(function (r) { return r[0]; });
+    [['dead', 'The dead'], ['children', 'Children took'], ['single', 'Single women took'], ['hiding', 'Men with foreign-sounding names took']].forEach(function (c) {
+      var box = document.createElement('div'), h = document.createElement('h3'), ol = document.createElement('ol'); h.textContent = c[1]; box.append(h, ol);
+      data.taken[c[0]].forEach(function (r) { var li = document.createElement('li'), s = document.createElement('span'); s.textContent = r[0]; if (c[0] !== 'dead' && dead.indexOf(r[0]) >= 0) s.className = 'shared'; li.append(s); ol.append(li); });
+      $('lists').append(box);
+    });
+    var rows = [['', 'people', 'kept letter', 'share', '95% interval', 'luck']].concat(data.groups.map(function (m) { return [m.label, say(m.people), say(m.kept), m.share.toFixed(1) + '%', m.interval[0].toFixed(1) + '–' + m.interval[1].toFixed(1) + '%', m.luck.toFixed(1) + '%']; }));
+    rows.forEach(function (r, i) { var tr = document.createElement('tr'); r.forEach(function (v) { var c = document.createElement(i ? 'td' : 'th'); c.textContent = v; tr.append(c); }); $('table').append(tr); });
+  }
+
+  // ------------------------------------------------------------------------------ start
+  var width = 0;
+  function drawAll() { var w = $('g0').clientWidth; if (data && w && w !== width) { width = w; drawGrid(0); drawGrid(1); drawRange(); } }
+  fetch('data/page.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('data/page.json: ' + r.status); return r.json(); }).then(function (d) {
+    data = d; fillLists(); drawAll(); new ResizeObserver(drawAll).observe($('g0'));
+    ['Cohen', 'Smith', 'Schneider', 'Kaye', 'Pigg'].forEach(function (n) { var b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.onclick = function () { $('name').value = n; lookUp(); }; $('try').append(b); });
+    $('name').addEventListener('input', lookUp);
+    if (document.fonts) Promise.all(['italic 18px ', '600 18px '].map(function (f) { return document.fonts.load(f + DISPLAY); }).concat(document.fonts.load('12px ' + DATA))).then(function () { width = 0; drawAll(); }, function () {});
+  }).catch(function (e) {
+    var p = document.createElement('p'); p.className = 'trouble'; p.textContent = 'The pictures need data/page.json and it didn’t load (' + e.message + '). The text on this page is complete without them.'; $('letters').insertBefore(p, $('letters').children[1]);
+  });
+})();
+</script>
+</body>
+</html>
