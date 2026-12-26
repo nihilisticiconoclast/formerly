@@ -87,7 +87,8 @@ Some of these people may be alive, and the Gazette's licence doesn't cover perso
 - A surname is listed only if at least three people left it or took it, and a swap only if at least three people made
   it. Smaller counts are given as "one or two".
 - The labelled notices are a fingerprint and a sealed answer. You can mark the reader with them if you have the
-  Gazette text. You can't read a name off them.
+  Gazette text, but you can't read a name off them. The seal isn't encryption: somebody determined, with a list of
+  surnames, could work an answer back out.
 - The notices themselves stay in `work/`, which git ignores.
 
 `publish.py` refuses to write files that break the first two rules, and the tests check what's been committed.
